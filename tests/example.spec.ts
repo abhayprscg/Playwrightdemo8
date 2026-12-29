@@ -25,6 +25,7 @@ await page.screenshot({path: 'fullpage.png', fullPage:true});
 // await page.screenshot({path: 'screenshots/title2.png'});
 });
 
+
 //element-specific --
 //await loginButton.screenshot({path:'button.png'});
 
