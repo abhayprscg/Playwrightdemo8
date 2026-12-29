@@ -23,14 +23,32 @@ for (const user of data) {
 
    // await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html",{timeout: 10000});
 
-    //Successful Login
-        if(user.expected==='success'){
+    if (user.expected === 'success') {
     
-            await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html",{timeout: 10000});
-        }else{
-          //Unsuccessful login
-         await expect(page).toHaveURL("https://www.saucedemo.com/"); 
-        }
-  });
-
+                // Successful login validation
+                await expect(page).toHaveURL(/inventory.html/);
+    
+                await expect(
+                    page.locator('.inventory_list')
+                ).toBeVisible();
+    
+            } else if (user.expected === 'failure') {
+    
+                // Unsuccessful login validation
+                await expect(page).toHaveURL(
+                    'https://www.saucedemo.com/'
+                );
+    
+                await expect(
+                    page.locator('[data-test="error"]')
+                ).toBeVisible();
+    
+            } else {
+                throw new Error(
+                    `Invalid expected value: ${user.expected}`
+                );
+            }
+    
+        });
+    
 }
