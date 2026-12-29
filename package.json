@@ -1,0 +1,23 @@
+{
+  "name": "playwrightbatch2026",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:bdd": "cucumber-js --format html:reports/cucumber-report.html"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "^7.3.2",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.12",
+    "allure-playwright": "^3.16.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "xlsx": "^0.18.5"
+  }
+}
