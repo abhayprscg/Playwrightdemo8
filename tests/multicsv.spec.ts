@@ -9,7 +9,7 @@ const csvData = fs.readFileSync('utils/multicsv.csv','utf-8');
 const data = parse(csvData, {
   columns: true,
   skip_empty_lines: true
-}) as Array<{username: string; password: string}>;
+}) as Array<{username: string; password: string; expected: string}>;
 
 // Create test for each CSV row
 for (const user of data) {
@@ -21,8 +21,16 @@ for (const user of data) {
     await page.locator('#password').fill(user.password);
     await page.locator('#login-button').click();
 
-    await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html",{timeout: 10000});
+   // await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html",{timeout: 10000});
 
+    //Successful Login
+        if(user.expected==='success'){
+    
+            await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html",{timeout: 10000});
+        }else{
+          //Unsuccessful login
+         await expect(page).toHaveURL("https://www.saucedemo.com/"); 
+        }
   });
 
 }
