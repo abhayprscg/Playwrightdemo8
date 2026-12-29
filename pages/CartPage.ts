@@ -11,7 +11,7 @@ export class CartPage {
   constructor(page: Page) {
     this.page = page;
 
-    this.productNames = page.locator('.inventory_item_name');
+    this.productNames = page.locator('.cart_item .inventory_item_name');
     this.checkoutButton = page.locator('#checkout');
     this.pageTitle = page.locator('.title');
 
