@@ -50,8 +50,8 @@ test('DemoQA Confirmation Box - Dismiss Example', async ({ page }) => {
     await expect(page.locator('#confirmResult')).toHaveText('You selected Cancel');
 });
 
-//handling prompt -- 
-test.only('DemoQA Prompt Box Example', async ({ page }) => {
+//handling prompt -- test.only execute only one file
+test('DemoQA Prompt Box Example', async ({ page }) => {
   await page.goto('https://demoqa.com/alerts');
 
   page.on('dialog', async dialog => {
