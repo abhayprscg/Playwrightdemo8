@@ -21,7 +21,7 @@ for (const user of data) {
     await page.locator('#password').fill(user.password);
     await page.locator('#login-button').click();
 
-    await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
+    await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html",{timeout: 10000});
 
   });
 

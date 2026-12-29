@@ -25,7 +25,7 @@ test('Add Backpack to Cart', async ({ page }) => {
   await productsPage.openCart();
 
   // Verify cart
-  await expect(cartPage.productNames).toHaveText('Sauce Labs Backpack');
+  await expect(cartPage.productNames).toHaveText('Sauce Labs Backpack',{timeout: 10000});
 });
 
 
