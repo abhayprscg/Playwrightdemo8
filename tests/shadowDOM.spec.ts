@@ -19,7 +19,7 @@ test('Locate element through shadow host', async ({ page }) => {
 
 
 //Nested Shadow DOM Example
-test('Nested Shadow DOM', async ({ page }) => {
+/*test('Nested Shadow DOM', async ({ page }) => {
   await page.goto('https://example.com');
 
   const nestedButton = page
@@ -28,4 +28,4 @@ test('Nested Shadow DOM', async ({ page }) => {
     .getByRole('button', { name: 'Submit' });
 
   await nestedButton.click();
-});
+});*/

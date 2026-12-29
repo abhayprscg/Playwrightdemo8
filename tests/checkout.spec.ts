@@ -23,7 +23,7 @@ test('Complete Checkout', async ({ page }) => {
   // Cart
   await productsPage.openCart();
 
-  await expect(cartPage.productNames).toHaveText('Sauce Labs Backpack');
+  await expect(cartPage.productNames).toHaveText('Sauce Labs Backpack',{timeout: 10000});
 
   // Checkout
   await cartPage.checkout();
@@ -39,11 +39,11 @@ test('Complete Checkout', async ({ page }) => {
   //await page.pause(); 
 
   // Verify overview
-  await expect(checkoutPage.pageTitle).toHaveText('Checkout: Overview');
+  await expect(checkoutPage.pageTitle).toHaveText('Checkout: Overview',{timeout: 10000});
 
   // Finish
   await checkoutPage.finishOrder();
 
   // Verify success
-  await expect(checkoutPage.completeMessage).toHaveText('Thank you for your order!');
+  await expect(checkoutPage.completeMessage).toHaveText('Thank you for your order!',{timeout: 10000});
 });

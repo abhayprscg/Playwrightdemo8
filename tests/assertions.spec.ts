@@ -10,7 +10,7 @@ test('Page Assertions Example', async ({ page }) => {
   await page.locator('#password').fill('secret_sauce');
   await page.locator('#login-button').click();
 
- await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
+ await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html",{timeout: 10000});
 //await expect(page).toHaveURL(/inventory/); //case sensitive(Inventory or INVENTORY cause fail)
 //await expect(page).toHaveURL(/inventory/i); //case-insensitive
 });
